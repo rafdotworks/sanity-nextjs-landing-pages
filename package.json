@@ -3,18 +3,17 @@
   "name": "sanity-nextjs-landing-pages",
   "version": "1.0.3",
   "scripts": {
-    "build": "lerna run build --parallel",
-    "build-web": "lerna bootstrap && (cd web && npm run build)",
-    "build-studio": "lerna bootstrap && (cd studio && npm run build)",
-    "dev": "lerna run dev --parallel",
-    "format": "lerna run format",
-    "graphql-deploy": "lerna run graphql-deploy",
-    "lint": "lerna run lint",
-    "postinstall": "lerna bootstrap",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node scripts/run-both.js build",
+    "build-web": "npm --prefix web ci --legacy-peer-deps && npm --prefix web run build",
+    "build-studio": "npm --prefix studio ci --legacy-peer-deps && npm --prefix studio run build",
+    "dev": "node scripts/run-both.js dev",
+    "format": "npm --prefix web run format",
+    "graphql-deploy": "npm --prefix web run graphql-deploy --if-present && npm --prefix studio run graphql-deploy --if-present",
+    "lint": "npm --prefix web run lint",
+    "postinstall": "npm --prefix web ci --legacy-peer-deps && npm --prefix studio ci --legacy-peer-deps",
+    "test": "node scripts/check-tar.js"
   },
   "devDependencies": {
-    "@sanity/cli": "^0.144.0",
-    "lerna": "^3.9.0"
+    "@sanity/cli": "^0.144.0"
   }
 }
